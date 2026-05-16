@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Interaktif — ADAPTIV</title>
+  <link rel="stylesheet" href="../../css/base/variables.css" />
+  <link rel="stylesheet" href="../../css/pages/quiz.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600&family=Roboto:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <script src="../../js/core/theme.js"></script>
+</head>
+
+<body>
+  <div class="bg-gradient"></div>
+  <div class="bg-blur"></div>
+
+  <nav class="back-nav">
+    <a href="chat.html" class="btn-back">
+      <span class="material-icons-round">arrow_back</span>
+      Kembali ke Notebook
+    </a>
+  </nav>
+
+  <main class="quiz-container">
+    <!-- Header Kuis -->
+    <header class="quiz-header">
+      <div class="quiz-info">
+        <p id="quiz-subtitle">Berdasarkan Dokumen Anda</p>
+        <h1 id="quiz-title">Kuis Evaluasi Materi</h1>
+      </div>
+      <div class="quiz-meta">
+        <div class="meta-item">
+          <span class="material-icons-round">timer</span>
+          <span id="quiz-timer">00:00</span>
+        </div>
+        <div class="meta-item">
+          <span class="material-icons-round">emoji_events</span>
+          <span id="quiz-score-display">Skor: 0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-section">
+      <div class="progress-text">
+        <span>Progres Soal</span>
+        <span id="progress-count">Soal 1 dari 10</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+      </div>
+    </div>
+
+    <!-- Area Soal -->
+    <section class="question-section" id="question-card">
+      <div class="question-card">
+        <p class="question-text" id="question-text">Memuat pertanyaan...</p>
+
+        <div class="options-grid" id="options-grid">
+          <!-- Pilihan jawaban akan di-inject oleh JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Navigasi -->
+    <footer class="quiz-footer">
+      <button class="btn btn--ghost" id="btn-prev" disabled>
+        <span class="material-icons-round">chevron_left</span>
+        Sebelumnya
+      </button>
+      <button class="btn btn--primary" id="btn-next" disabled>
+        Selanjutnya
+        <span class="material-icons-round">chevron_right</span>
+      </button>
+    </footer>
+
+    <!-- Layar Hasil (Hidden by Default) -->
+    <section class="results-section hidden" id="results-screen">
+      <div class="results-card">
+        <div class="results-icon">🏆</div>
+        <h2 class="results-title">Kuis Selesai!</h2>
+        <p class="results-desc">Berikut adalah ringkasan hasil belajar Anda.</p>
+
+        <div class="score-breakdown">
+          <div class="score-circle">
+            <span class="score-value" id="final-score">0</span>
+            <span class="score-label">Skor Total</span>
+          </div>
+          <div class="stats-mini">
+            <div class="stat-box">
+              <span class="stat-num" id="correct-count">0</span>
+              <span class="stat-label">Benar</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num" id="wrong-count">0</span>
+              <span class="stat-label">Salah</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn--primary" onclick="window.location.reload()">
+            <span class="material-icons-round">replay</span>
+            Ulangi Kuis
+          </button>
+          <a href="chat.html" class="btn btn--ghost">
+            <span class="material-icons-round">chat</span>
+            Kembali ke Chat
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/pages/quiz.js"></script>
+</body>
+
+</html>
